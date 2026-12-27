@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -54,9 +54,9 @@
         if (!window.location.search) window.location.search = gibber(64);
 
         const hash = new URLSearchParams(
-          document.location.hash
+          document.location.hash.toString().length > 2 // just in case
             ? document.location.hash.slice(1)
-            : document.location.search.slice(1)
+            : document.location.search.slice(1),
         );
 
         if (hash.has("access_token"))
