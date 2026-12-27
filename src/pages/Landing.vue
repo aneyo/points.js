@@ -19,22 +19,26 @@ const store = useStore();
 const waitingForLogin = ref(false);
 const loginError = ref("");
 
+let popup: Window | null;
 function openLoginPage() {
   if (waitingForLogin.value) return;
 
   loginError.value = "";
   waitingForLogin.value = true;
 
-  const popup = window.open(
+  popup = window.open(
     LOGIN_PAGE,
     "Войти с помощью Twitch",
-    "toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, copyhistory=no, height=700, width=700"
+    "toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, copyhistory=no, height=700, width=700",
   );
 
   if (popup) popup.focus();
 }
 
 function onPopupMessage(e: MessageEvent) {
+  popup?.close();
+  popup = null;
+
   if (!Array.isArray(e.data)) return;
   const [success, data] = e.data as [success: boolean, data: string];
 
