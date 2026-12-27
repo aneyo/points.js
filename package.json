@@ -1,6 +1,7 @@
 {
   "name": "points.js",
   "version": "1.1.0",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -16,12 +17,12 @@
     "vue": "^3.2.16"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^1.9.3",
-    "sass": "^1.44.0",
-    "typescript": "^4.4.3",
-    "vite": "^2.6.4",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "sass": "^1.70.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
     "vue-demi": "^0.14.10",
-    "vue-tsc": "^0.3.0"
+    "vue-tsc": "^3.4.5"
   },
-  "packageManager": "pnpm@10.7.0+sha512.6b865ad4b62a1d9842b61d674a393903b871d9244954f652b8842c2b553c72176b278f64c463e52d40fff8aba385c235c8c9ecf5cc7de4fd78b8bb6d49633ab6"
+  "packageManager": "pnpm@12.31.0"
 }
