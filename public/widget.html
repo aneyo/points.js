@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -18,8 +18,8 @@
         member.has(obj)
           ? __typeError("Cannot add the same private member more than once")
           : member instanceof WeakSet
-          ? member.add(obj)
-          : member.set(obj, value);
+            ? member.add(obj)
+            : member.set(obj, value);
       var __privateSet = (obj, member, value, setter) => (
         __accessCheck(obj, member, "write to private field"),
         setter ? setter.call(obj, value) : member.set(obj, value),
@@ -58,13 +58,13 @@
                 buffSource.connect(
                   new GainNode(__privateGet(this, _ctx), {
                     gain: _meta.volume,
-                  })
+                  }),
                 );
               if (typeof _meta.pan === "number")
                 buffSource.connect(
                   new StereoPannerNode(__privateGet(this, _ctx), {
                     pan: Math.max(-1, Math.min(1, _meta.pan)),
-                  })
+                  }),
                 );
             }
             buffSource.connect(__privateGet(this, _ctx).destination);
@@ -76,9 +76,9 @@
                 0,
                 Math.min(
                   (_meta == null ? void 0 : _meta.start) ?? 0,
-                  buffSource.buffer.duration
-                )
-              )
+                  buffSource.buffer.duration,
+                ),
+              ),
             );
           });
         }
@@ -88,10 +88,10 @@
         }
         getRandomAudio() {
           const index = Math.floor(
-            Math.random() * __privateGet(this, _audioCache).size
+            Math.random() * __privateGet(this, _audioCache).size,
           );
           const [url, buffer] = Array.from(
-            __privateGet(this, _audioCache).entries()
+            __privateGet(this, _audioCache).entries(),
           )[index];
           const meta = __privateGet(this, _metaCache).get(url);
           return { url, meta, duration: buffer.duration * 1e3 };
@@ -161,7 +161,9 @@
 
         --a: calc((var(--gap) + var(--height)) * var(--v));
         animation: show 250ms ease-in-out 0s 1;
-        transition: opacity 120ms linear, margin-top 200ms linear;
+        transition:
+          opacity 120ms linear,
+          margin-top 200ms linear;
 
         position: relative;
         overflow: hidden;
@@ -249,7 +251,7 @@
       };
 
       const broadcast = new BroadcastChannel(
-        hashConfig.get("b") ?? "widget.points.js"
+        hashConfig.get("b") ?? "widget.points.js",
       );
       const soundboard = new Soundboard();
       const loadedSounds = new Set();
@@ -259,7 +261,7 @@
       };
       async function loadSounds(
         url = "https://gist.githubusercontent.com/aneyo/4566b18ed624ac7c2b28daaedc28c7dd/raw/modern.ulist",
-        volume = 1
+        volume = 1,
       ) {
         soundboard.init();
         const text = await (await fetch(url)).text();
@@ -276,8 +278,8 @@
               } catch (error) {
                 console.error(l, error);
               }
-            })()
-          )
+            })(),
+          ),
         );
 
         console.log("load ended!");
@@ -318,7 +320,7 @@
       async function showNotification(
         message,
         waitAsyncFunc,
-        duration = 3_000
+        duration = 3_000,
       ) {
         const element = addElement(message, duration);
         if (element == null) {
@@ -339,7 +341,7 @@
           element.classList.add("error");
           await wait(3_000);
           return removeSoundElement(element).catch(() =>
-            listEl.removeChild(element)
+            listEl.removeChild(element),
           );
         }
       }
@@ -377,7 +379,7 @@
         return showNotification(
           name,
           soundboard.playAudio.bind(soundboard, sound.url),
-          sound.duration
+          sound.duration,
         );
       };
 
@@ -408,13 +410,13 @@
       const _ = document.getElementById("list");
       if (
         ["top", "bottom"].filter((anchor) =>
-          _.classList.toggle(anchor, hashConfig.has(anchor))
+          _.classList.toggle(anchor, hashConfig.has(anchor)),
         ).length < 1
       )
         _.classList.add("top");
       if (
         ["left", "right"].filter((anchor) =>
-          _.classList.toggle(anchor, hashConfig.has(anchor))
+          _.classList.toggle(anchor, hashConfig.has(anchor)),
         ).length < 1
       )
         _.classList.add("right");
@@ -445,7 +447,7 @@
           window.addEventListener(
             "click",
             () => loadSounds(config.soundsListURL),
-            { once: true }
+            { once: true },
           );
         else await loadSounds(config.soundsListURL);
 
@@ -458,7 +460,7 @@
         });
         EVENT_SUB.onSubscriptionCreateFailure((a, b) => {
           console.log(a, b);
-          addMessageElement("wrong token? :(");
+          addMessageElement("cannot connect :(");
           EVENT_SUB.stop();
         });
       } catch (error) {
