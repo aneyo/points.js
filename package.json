@@ -8,13 +8,13 @@
     "serve": "vite preview"
   },
   "dependencies": {
-    "@twurple/api": "^7.2.1",
-    "@twurple/auth": "^7.2.1",
-    "copy-to-clipboard": "^3.3.1",
+    "@twurple/api": "^8.2.0",
+    "@twurple/auth": "^8.2.0",
+    "copy-to-clipboard": "^4.0.2",
     "equal-vue": "^0.79.3",
     "localforage": "^1.10.0",
-    "pinia": "^2.0.4",
-    "vue": "^3.2.16"
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.2",
